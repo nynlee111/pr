@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIGrow — AI로 성장하는 스마트한 직장인</title>
+  <style>
+    /* ── 리셋 & 기본 ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:   #2ECC71;
+      --accent:    #1ABC9C;
+      --primary-dark: #27AE60;
+      --bg:        #F6FFF8;
+      --card-bg:   #FFFFFF;
+      --text:      #2C3E50;
+      --text-sub:  #5D6D7E;
+      --border:    #D5F5E3;
+      --radius:    16px;
+      --shadow:    0 4px 24px rgba(46, 204, 113, 0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      max-width: 430px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    /* ── 네비게이션 ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(246, 255, 248, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:active { transform: scale(0.96); }
+    .nav-cta:hover  { background: var(--primary-dark); }
+
+    /* ── 히어로 섹션 ── */
+    .hero {
+      background: linear-gradient(145deg, #EAFAF1 0%, #D5F5E3 60%, #A9DFBF 100%);
+      padding: 52px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(46,204,113,0.18) 0%, transparent 70%);
+      top: -60px;
+      right: -60px;
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(26,188,156,0.15) 0%, transparent 70%);
+      bottom: -40px;
+      left: -40px;
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(46, 204, 113, 0.18);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(46, 204, 113, 0.30);
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.8px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary-dark);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 20px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      word-break: keep-all;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(46, 204, 113, 0.40);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-cta:hover  { background: var(--primary-dark); box-shadow: 0 12px 32px rgba(46, 204, 113, 0.50); }
+    .hero-cta:active { transform: scale(0.97); }
+
+    /* ── 섹션 공통 ── */
+    section {
+      padding: 48px 20px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+      margin-bottom: 32px;
+    }
+
+    /* ── 콘텐츠 카드 섹션 ── */
+    .topics { background: #fff; }
+
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(46, 204, 113, 0.18);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #EAFAF1, #D5F5E3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #EAFAF1;
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .card-arrow {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ── 하단 CTA 섹션 ── */
+    .cta-section {
+      background: linear-gradient(145deg, #27AE60 0%, #1ABC9C 100%);
+      text-align: center;
+      padding: 56px 28px;
+    }
+
+    .cta-section .section-label {
+      color: rgba(255,255,255,0.80);
+    }
+
+    .cta-section .section-title {
+      color: #fff;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .cta-section .section-desc {
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 36px;
+      font-size: 14px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover  { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20); }
+    .cta-btn:active { transform: scale(0.97); }
+
+    .cta-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.70);
+    }
+
+    /* ── 푸터 ── */
+    footer {
+      background: #1A2B22;
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    footer .footer-logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    footer .footer-logo span { color: var(--primary); }
+
+    /* ── 스크롤 힌트 (히어로 하단) ── */
+    .scroll-hint {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-sub);
+      font-size: 11px;
+      animation: bounce 2s infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scroll-hint svg { width: 20px; height: 20px; stroke: var(--accent); }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ① 네비게이션 -->
+  <nav>
+    <a href="#" class="nav-logo">AI<span>Grow</span></a>
+    <a href="https://forms.gle/mFfGnXos79gMXgiY6" class="nav-cta" target="_blank" rel="noopener noreferrer">커피챗 신청</a>
+  </nav>
+
+  <!-- ② 히어로 섹션 -->
+  <section class="hero">
+    <div class="hero-badge">✦ AI 협업 전문가</div>
+    <h1>AI가 막막한<br><em>직장인을 위한</em></h1>
+    <p class="hero-sub">실무에 바로 쓰는 AI 협업법</p>
+    <p class="hero-desc">
+      업무 생산성을 극대화하고<br>
+      창의적인 일에 집중하는 즐거움,<br>
+      AIGrow와 함께 시작하세요.
+    </p>
+    <a href="https://forms.gle/mFfGnXos79gMXgiY6" class="hero-cta" target="_blank" rel="noopener noreferrer">
+      ☕ 커피챗 신청하기
+    </a>
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+      스크롤하여 더 보기
+    </div>
+  </section>
+
+  <!-- ③ 콘텐츠 카드 섹션 -->
+  <section class="topics">
+    <div class="section-label">CONTENTS</div>
+    <div class="section-title">함께 배우는 3가지 주제</div>
+    <p class="section-desc">이론이 아닌, 내일 당장 쓸 수 있는 실전 콘텐츠</p>
+
+    <div class="cards">
+
+      <!-- 카드 1 -->
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <div class="card-num">TOPIC 01</div>
+        <h3>AI 워크스마트</h3>
+        <span class="card-tag">실전 AI 활용법</span>
+        <p>ChatGPT, Claude 등 AI 도구를 업무에 바로 적용하는 법을 실제 성공 사례와 함께 배웁니다. 보고서 작성부터 이메일, 기획안까지.</p>
+        <div class="card-arrow">더 알아보기 →</div>
+      </div>
+
+      <!-- 카드 2 -->
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <div class="card-num">TOPIC 02</div>
+        <h3>AI 동료 만들기</h3>
+        <span class="card-tag">No-code / Low-code</span>
+        <p>코딩 없이도 Make, Zapier, n8n으로 반복 업무를 자동화합니다. AI가 진짜 동료처럼 일을 처리하도록 설계하는 방법을 알려드립니다.</p>
+        <div class="card-arrow">더 알아보기 →</div>
+      </div>
+
+      <!-- 카드 3 -->
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-num">TOPIC 03</div>
+        <h3>AI로 데이터 인사이트 발견</h3>
+        <span class="card-tag">데이터 분석 & 시각화</span>
+        <p>복잡한 엑셀 데이터도 AI와 함께라면 쉽게 분석하고 시각화할 수 있습니다. 의사결정을 뒷받침하는 인사이트를 직접 찾아보세요.</p>
+        <div class="card-arrow">더 알아보기 →</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ④ 하단 CTA 섹션 -->
+  <section class="cta-section" id="coffee">
+    <div class="section-label">COFFEE CHAT</div>
+    <div class="section-title">함께 성장할<br>준비가 되셨나요?</div>
+    <p class="section-desc">
+      AI 활용이 막막하거나, 어디서부터 시작해야 할지<br>
+      모르겠다면 편하게 커피챗 신청해 주세요.
+    </p>
+    <a href="https://forms.gle/mFfGnXos79gMXgiY6" class="cta-btn" id="coffeeBtn" target="_blank" rel="noopener noreferrer">
+      ☕ 커피챗 신청하기
+    </a>
+    <p class="cta-note">* 구글 폼으로 연결됩니다 · 무료 진행</p>
+  </section>
+
+  <!-- ⑤ 푸터 -->
+  <footer>
+    <div class="footer-logo">AI<span>Grow</span></div>
+    <p>AI로 성장하는 스마트한 직장인</p>
+    <p style="margin-top:8px;">© 2026 AIGrow. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // 스크롤 시 카드 페이드인 (Intersection Observer)
+    const cards = document.querySelectorAll('.card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // 카드마다 약간의 딜레이를 주어 순차적으로 나타나게
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 120);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    cards.forEach(card => observer.observe(card));
+
+    // 카드 "더 알아보기" 클릭 시 커피챗 섹션으로 부드럽게 이동
+    document.querySelectorAll('.card-arrow').forEach(arrow => {
+      arrow.style.cursor = 'pointer';
+      arrow.addEventListener('click', () => {
+        document.getElementById('coffee').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 네비게이션 스크롤 시 그림자 강조
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        nav.style.boxShadow = '0 2px 16px rgba(46,204,113,0.12)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
